@@ -1,9 +1,11 @@
 package models
 
 type User struct {
-	ID           int64
-	FirstName    string
-	LastName     string
-	Email        string
-	PasswordHash string
+	ID            int64
+	FirstName     string
+	LastName      string
+	Email         string
+	PasswordHash  string
+	BankAccountID string
+	//
 }
