@@ -7,15 +7,22 @@ import (
 
 func main() {
 
-	user1 := models.User{
-		ID:           1,
-		FirstName:    "Davids",
-		LastName:     "Davidson",
-		Email:        "dd@gmail.com",
-		PasswordHash: "Xc00v4bDDexH"}
+	u := models.User{}
+	user := CreateUser(&u)
+	fmt.Println(user.FirstName)
+}
+func CreateUser(user *models.User) models.User {
+	fmt.Println("Enter User firstname: ")
+	fmt.Scanln(&(*user).FirstName)
+	fmt.Println("Enter User lastname: ")
+	fmt.Scanln(&(*user).LastName)
+	fmt.Println("Enter User email: ")
+	fmt.Scanln(&(*user).Email)
+	fmt.Println("Enter User bankID: ")
+	fmt.Scanln(&(*user).BankAccountID)
 
-	fmt.Println(user1.FirstName)
-	var a int = 5
-	var aptr *int = &a
-	fmt.Println(aptr)
+	fmt.Println("Enter User Password: ")
+	fmt.Scanln(&(*user).PasswordHash)
+
+	return *user
 }
