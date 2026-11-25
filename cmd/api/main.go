@@ -7,11 +7,11 @@ import (
 
 func main() {
 
-	u := models.User{}
-	user := CreateUser(&u)
+	user:= models.User{};
+	CreateUser(&user)
 	fmt.Println(user.FirstName)
 }
-func CreateUser(user *models.User) models.User {
+func CreateUser(user *models.User)  {
 	fmt.Println("Enter User firstname: ")
 	fmt.Scanln(&(*user).FirstName)
 	fmt.Println("Enter User lastname: ")
@@ -24,5 +24,5 @@ func CreateUser(user *models.User) models.User {
 	fmt.Println("Enter User Password: ")
 	fmt.Scanln(&(*user).PasswordHash)
 
-	return *user
+	
 }
