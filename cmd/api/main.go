@@ -7,11 +7,12 @@ import (
 
 func main() {
 
-	user:= models.User{};
+	/*user:= models.User{};
 	account:= models.BankAccount{};
 	models.CreateUser(&user);
 	models.CreateAccount(&account);
 	fmt.Println(account.ID);
-	fmt.Println(user.FirstName);
+	fmt.Println(user.FirstName);*/
+
 }
 

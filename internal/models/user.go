@@ -1,5 +1,5 @@
 package models
-import "fmt"
+
 type User struct {
 	ID            int64
 	FirstName     string
@@ -10,7 +10,7 @@ type User struct {
 	//
 }
 
-func CreateUser(user *User)  {
+/*func CreateUser(user *User)  {
 	fmt.Println("Enter User firstname: ")
 	fmt.Scanln(&(*user).FirstName)
 	fmt.Println("Enter User lastname: ")
@@ -24,4 +24,4 @@ func CreateUser(user *User)  {
 	fmt.Scanln(&(*user).PasswordHash)
 
 	
-}
+}*/

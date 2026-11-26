@@ -1,5 +1,5 @@
 package models
-import "fmt"
+
 type BankAccount struct {
 	ID            int64
 	AccountNumber string
@@ -9,7 +9,7 @@ type BankAccount struct {
 	Status        string
 }
 
-func CreateAccount(account *BankAccount){
+/*func CreateAccount(account *BankAccount){
 
 	fmt.Println("Enter Account ID: ")
 	fmt.Scanln(&account.ID)
@@ -29,4 +29,4 @@ func CreateAccount(account *BankAccount){
 	fmt.Println("Enter Account Status: ")
 	fmt.Scanln(&account.Status)
 	
-}
+}*/
