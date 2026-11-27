@@ -2,7 +2,7 @@ package services
 import (
 	"virtual-bank/internal/models"
 	"testing"
-	//"math"
+	"math"
 )
 
 func TestDeposit_Errors(t *testing.T){
@@ -21,6 +21,11 @@ func TestDeposit_Errors(t *testing.T){
 		name: "Frozen_account",
 		account:&models.BankAccount{Status:"Frozen", Balance:1000},
 		amount:500,
+	},
+	{
+		name:"Amount_overflow",
+		account: &models.BankAccount{Status:"Active", Balance:math.MaxInt64},
+		amount: 1000,
 	},
 	{
 		name: "Negative_amount",	
