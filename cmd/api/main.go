@@ -1,9 +1,9 @@
 package main
 
-import (
+/*import (
 	"fmt"
 	"virtual-bank/internal/models"
-)
+)*/
 
 func main() {
 
