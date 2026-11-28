@@ -38,7 +38,7 @@ func Withdraw(account *models.BankAccount, amount int64) error{
 		return errors.New("No account defined")
 	}
 
-	if (account.Status != "Active") {return errors.New("Account is not active")}
+	if (account.Status != "Active") {return errors.New("Account status is invalid. Must be Active to withdraw funds")}
 
 	if (amount<=0){return errors.New("Invalid withdrawal amount. Must be greater than 0")}
 
