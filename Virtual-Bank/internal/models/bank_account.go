@@ -28,5 +28,5 @@ type BankAccount struct {
 
 	fmt.Println("Enter Account Status: ")
 	fmt.Scanln(&account.Status)
-	
+
 }*/

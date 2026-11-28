@@ -76,3 +76,66 @@ func Withdraw(account *models.BankAccount, amount int64, reference string) (mode
 		CreatedAt: time.Now().UTC(),
 	}, nil
 }
+
+func Transfer(fromAccount *models.BankAccount, toAccount *models.BankAccount, amount int64, reference string) ([]models.Transaction, error) {
+
+	//GUARD CLAUSES
+
+	if fromAccount == nil {
+		return nil, errors.New("sending account undefined")
+	}
+
+	if toAccount == nil {
+		return nil, errors.New("receiving account undefined")
+	}
+
+	if fromAccount == toAccount || (fromAccount.ID != 0 && fromAccount.ID == toAccount.ID) {
+		return nil, errors.New("self transfer prohibited")
+	}
+
+	if fromAccount.Status != "Active" {
+		return nil, errors.New("sending account inactive")
+	}
+
+	if toAccount.Status != "Active" {
+		return nil, errors.New("sending account inactive")
+	}
+
+	if reference == "" {
+		return nil, errors.New("invalid transaction reference")
+	}
+
+	if amount <= 0 {
+		return nil, errors.New("Invalid transaction amount. Must be greater than 0")
+	}
+
+	if amount > fromAccount.Balance {
+		return nil, errors.New("insufficient funds to complete this traansaction")
+	}
+
+	if math.MaxInt64-toAccount.Balance < amount {
+		return nil, errors.New("Receiving account amount overflow")
+	}
+
+	//FUNCTION LOGIC
+
+	fromAccount.Balance -= amount
+	toAccount.Balance += amount
+	now := time.Now().UTC()
+	return []models.Transaction{
+		{
+			AccountID: fromAccount.ID,
+			Type:      "TransferOut",
+			Amount:    amount,
+			Reference: reference,
+			CreatedAt: now,
+		},
+		{
+			AccountID: toAccount.ID,
+			Type:      "TransferIn",
+			Amount:    amount,
+			Reference: reference,
+			CreatedAt: now,
+		},
+	}, nil
+}

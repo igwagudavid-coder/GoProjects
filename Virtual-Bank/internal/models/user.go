@@ -7,7 +7,6 @@ type User struct {
 	Email         string
 	PasswordHash  string
 	BankAccountID string
-	//
 }
 
 /*func CreateUser(user *User)  {
@@ -23,5 +22,5 @@ type User struct {
 	fmt.Println("Enter User Password: ")
 	fmt.Scanln(&(*user).PasswordHash)
 
-	
+
 }*/
