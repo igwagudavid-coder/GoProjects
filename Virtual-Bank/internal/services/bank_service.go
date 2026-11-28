@@ -7,29 +7,39 @@ import (
 	"virtual-bank/internal/models"
 )
 
-func Deposit(account *models.BankAccount, amount int64) error {
+func Deposit(account *models.BankAccount, amount int64, reference string) (models.Transaction, error) {
 	//GUARD CLAUSES
 	if account == nil {
-		return errors.New("No account defined")
+		return models.Transaction{}, errors.New("No account defined")
+	}
+
+	if reference == "" {
+		return models.Transaction{}, errors.New("No transaction reference")
 	}
 
 	if account.Status != "Active" {
 
-		return errors.New("Account is not active")
+		return models.Transaction{}, errors.New("Account is not active")
 
 	}
 
 	if amount <= 0 {
-		return errors.New("Invalid deposit amount. Must be greater than 0")
+		return models.Transaction{}, errors.New("Invalid deposit amount. Must be greater than 0")
 	}
 
 	if (math.MaxInt64 - amount) < (*account).Balance {
-		return errors.New("Deposit amount is too large. Balance will exceed maximum limit")
+		return models.Transaction{}, errors.New("Deposit amount is too large. Balance will exceed maximum limit")
 	}
 	//FUNCTION LOGIC
 	(*account).Balance += amount
 
-	return nil
+	return models.Transaction{
+		AccountID: (*account).ID,
+		Type:      "Deposit",
+		Amount:    amount,
+		Reference: reference,
+		CreatedAt: time.Now().UTC(),
+	}, nil
 }
 
 func Withdraw(account *models.BankAccount, amount int64, reference string) (models.Transaction, error) {

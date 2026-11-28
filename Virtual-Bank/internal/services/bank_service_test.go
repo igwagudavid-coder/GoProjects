@@ -8,18 +8,27 @@ import (
 
 func TestDeposit_Errors(t *testing.T) {
 	tests := []struct {
-		name    string
-		account *models.BankAccount
-		amount  int64
+		name      string
+		account   *models.BankAccount
+		amount    int64
+		reference string
 	}{
 		{name: "nil_account",
-			account: nil,
-			amount:  500,
+			account:   nil,
+			amount:    500,
+			reference: "Test reference",
 		},
 		{
-			name:    "Frozen_account",
-			account: &models.BankAccount{Status: "Frozen", Balance: 1000},
-			amount:  500,
+			name:      "nil_reference",
+			account:   &models.BankAccount{Status: "Active", Balance: 1000},
+			amount:    500,
+			reference: "",
+		},
+		{
+			name:      "Frozen_account",
+			account:   &models.BankAccount{Status: "Frozen", Balance: 1000},
+			amount:    500,
+			reference: "Test reference",
 		},
 		{
 			name:    "Amount_overflow",
@@ -34,7 +43,7 @@ func TestDeposit_Errors(t *testing.T) {
 	}
 	for _, test_case := range tests {
 		t.Run(test_case.name, func(t *testing.T) {
-			err := Deposit(test_case.account, test_case.amount)
+			_, err := Deposit(test_case.account, test_case.amount, test_case.reference)
 			if err == nil {
 				t.Fatalf("Expected an error for test case %v, but got none", test_case.name)
 			}
