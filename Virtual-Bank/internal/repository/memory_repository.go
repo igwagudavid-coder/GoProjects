@@ -40,7 +40,7 @@ func (r *MemoryRepository) CreateUser(user models.User) (*models.User, error) {
 			return &models.User{}, errors.New("Email already exists")
 		}
 	}
-	r.nextUserID++
+	(*r).nextUserID++
 	user.ID = r.nextUserID
 	r.users[user.ID] = user
 	return &user, nil
@@ -59,4 +59,56 @@ func (r *MemoryRepository) GetUserByID(id int64) (*models.User, error) {
 
 	return &user, nil
 
+}
+
+func (r *MemoryRepository) CreateAccount(account models.BankAccount) (*models.BankAccount, error) {
+
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	//GUARD CLAUSES
+	_, exists := r.accounts[account.UserID]
+
+	if !exists {
+		return &models.BankAccount{}, errors.New("User does not exist")
+	}
+	if account.AccountNumber == "" {
+		return &models.BankAccount{}, errors.New("Account number cannot be empty")
+	}
+
+	for _, existing := range r.accounts {
+		if existing.AccountNumber == account.AccountNumber {
+			return &models.BankAccount{}, errors.New("Account number already exists")
+		}
+	}
+	(*r).nextAccountID++
+	account.ID = r.nextAccountID
+	r.accounts[account.UserID] = account
+	return &account, nil
+
+}
+
+func (r *MemoryRepository) GetAccountByNumber(accountNumber string) (models.BankAccount, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+
+	for _, account := range r.accounts {
+		if account.AccountNumber == accountNumber {
+			return account, nil
+		}
+	}
+
+	return models.BankAccount{}, errors.New("account not found")
+}
+
+func (r *MemoryRepository) UpdateAccount(account models.BankAccount) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	if _, exists := r.accounts[account.ID]; !exists {
+		return errors.New("account not found")
+	}
+
+	r.accounts[account.ID] = account
+	return nil
 }
